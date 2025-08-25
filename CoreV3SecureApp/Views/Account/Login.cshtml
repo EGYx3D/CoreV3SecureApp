@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/css/app.css")" asp-append-version="true" />
+
+<section class="hero">
+    <div class="hero__card">
+        <h2>Login</h2>
+        <form method="post" class="form">
+            <div class="form__field">
+                <label class="form__label" for="login">Email or Username:</label>
+                <input class="form__input" id="login" type="text" name="input" required />
+
+                <br />
+
+                <label class="form__label" for="password">Password:</label>
+                <input class="form__input" id="password" type="password" name="password" required />
+
+                <br />
+
+                <div class="form__actions">
+                    <button type="submit" class="btn btn--primary">Login</button>
+                </div>
+			</div>
+        </form>
+    </div>
+</section>

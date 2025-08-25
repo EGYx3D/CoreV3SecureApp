@@ -1,0 +1,165 @@
+﻿:root {
+    --bg-grad-1: #f7fbff;
+    --bg-grad-2: #eef4ff;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1e40af;
+    --secondary: #2599eb;
+    --secondary-hover: #2564eb;
+    --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-grad-1: #0b1220;
+        --bg-grad-2: #0f172a;
+        --card-bg: #0f172a;
+        --text: #e5e7eb;
+        --muted: #9aa4b2;
+        --border: #1f2937;
+        --primary: #60a5fa;
+        --primary-hover: #93c5fd;
+        --secondary: #60c2fa;
+        --secondary-hover: #93e1fd;
+        --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+}
+
+.hero {
+    padding: clamp(3rem, 8vh, 6rem) 1rem;
+    background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+}
+
+.hero__card {
+    margin: 0 auto;
+    max-width: 720px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    text-align: center;
+}
+
+.hero__title {
+    margin: 0 0 .25rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+    color: var(--text);
+    letter-spacing: .2px;
+}
+
+.hero__lead {
+    margin: 0 auto 1.25rem;
+    max-width: 40ch;
+    color: var(--muted);
+}
+
+.hero__actions {
+    display: inline-flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.btn {
+    --_pad-y: .7rem;
+    --_pad-x: 1.05rem;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    padding: var(--_pad-y) var(--_pad-x);
+    border-radius: 9999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform .06s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+
+.btn--primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+    .btn--primary:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+    }
+
+.btn--secondary {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: white;
+}
+
+    .btn--secondary:hover {
+        background: var(--secondary-hover);
+        border-color: var(--secondary-hover);
+    }
+
+.form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.form__field {
+    display: grid;
+    gap: .4rem;
+}
+
+.form__label {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.form__input {
+    width: 100%;
+    padding: .75rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+    .form__input::placeholder {
+        color: color-mix(in oklab, var(--muted) 60%, transparent);
+    }
+
+    .form__input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); /* subtle focus ring */
+    }
+
+.form__actions {
+    gap: .75rem;
+    align-items: center;
+    margin-top: .25rem;
+    justify-self: end;
+}
+
+.form__hint {
+    font-size: .875rem;
+    color: var(--muted);
+}
+
+.form__error {
+    font-size: .9rem;
+    color: #dc2626; /* red-600 */
+}
+
+/* Make the card’s heading consistent */
+.hero__card h2 {
+    margin: 0 0 .25rem;
+    font-size: clamp(1.35rem, 2.5vw, 1.6rem);
+    color: var(--text);
+}

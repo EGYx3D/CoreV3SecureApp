@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Register";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/css/app.css")" asp-append-version="true" />
+
+
+<section class="hero">
+    <div class="hero__card">
+        <h2>Register</h2>
+        <form method="post" class="form">
+            <div class="form__field">
+                <label class="form__label" for="register">Email:</label>
+                <input class="form__input" id="register" type="email" name="email" required />
+
+                <br />
+                
+                <label class="form__label" for="fullName">Full Name:</label>
+                <input class="form__input" id="fullName" type="text" name="fullName" required />
+                
+                <br />
+
+                <div class="form__actions">
+                    <button type="submit" class="btn btn--primary">Register</button>
+                </div>
+			</div>
+        </form>
+    </div>
+</section>

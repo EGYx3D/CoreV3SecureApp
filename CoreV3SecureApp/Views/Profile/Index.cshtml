@@ -1,0 +1,45 @@
+@model CoreV3SecureApp.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/css/app.css")" asp-append-version="true" />
+
+
+<section class="hero">
+    <div class="hero__card">
+        <h2>Profile Page</h2>
+        <p>User: @Model.UserName</p>
+        <p>Email: @Model.Email</p>
+        <p>Full Name: @Model.FullName</p>
+        
+        <form method="post" class="form" action="@Url.Action("ChangeName", "Profile")">
+            <div class="form__field">
+                <label class="form__label" for="fullName">Change Name:</label>
+                <input class="form__input" id="fullName" type="text" name="fullName" />
+
+                <div class="form__actions">
+                    <button type="submit" class="btn btn--secondary">Save</button>
+                </div>
+			</div>
+        </form>
+        
+        <form method="post" class="form" action="@Url.Action("ChangePassword", "Profile")">
+            <div class="form__field">
+                <label class="form__label" for="oldPass">Old Password:</label>
+                <input class="form__input" id="oldPass" type="password" name="oldPassword" />
+				
+                <br />
+
+                <label class="form__label" for="newPass">New Password:</label>
+                <input class="form__input" id="newPass" type="password" name="newPassword" />
+
+                <div class="form__actions">
+                    <button type="submit" class="btn btn--secondary">Change</button>
+                </div>
+			</div>
+        </form>
+        
+        <a href="/Home" class="btn btn--primary">Logout</a>
+    </div>
+</section>

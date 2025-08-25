@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/css/app.css")" asp-append-version="true" />
+
+<section class="hero">
+    <div class="hero__card">
+        <h1 class="hero__title">CoreV3 Secure App</h1>
+        <p class="hero__lead">Secure. Simple. Fast.</p>
+
+        <div class="hero__actions">
+            <a href="/Account/Register" class="btn btn--primary">Register</a>
+            <a href="/Account/Login" class="btn btn--primary">Login</a>
+        </div>
+    </div>
+</section>
